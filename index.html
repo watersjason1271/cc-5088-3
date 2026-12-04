@@ -35,6 +35,16 @@
   .strip .head { font-weight:600; }
   .strip .basis { color:var(--muted); font-size:12px; margin:2px 0 6px; }
   .hint { color:var(--muted); }
+  #challenge { margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  #challenge h2, #challenge h3 { font-size:16px; }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:8px 0; }
+  .controls label { color:var(--muted); font-size:13px; }
+  #ledgerBox table { border-collapse:collapse; font-size:13px; margin-top:8px; }
+  #ledgerBox th, #ledgerBox td { border:1px solid var(--line); padding:4px 10px; text-align:right; }
+  #ledgerBox th:first-child, #ledgerBox td:first-child { text-align:left; }
+  .unavailable { color:#c0392b; font-weight:600; }
+  .available { color:#1e9e57; font-weight:600; }
+  #provenanceBox { font-size:12px; white-space:pre-wrap; background:#f6f8fa; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-top:8px; }
 </style>
 </head>
 <body>
@@ -60,8 +70,60 @@
   <h2>年度物候带 <span class="hint">（每推进一季追加一条；点击可回看当季起效的栖地条件）</span></h2>
   <div id="strips"><p class="hint">尚无记录。点击「推进开花季」结算当前季并生成物候带。</p></div>
 </section>
+
+<section id="challenge">
+  <h2>挑战工作台 · 霜冻预报与花簇迁移 <span class="hint">（已开放花簇不可迁移；回拨天气后已开放批次锁定原结局）</span></h2>
+  <div id="challengeControls" class="controls">
+    <label>素材包
+      <select id="packSelect"></select>
+    </label>
+    <label>局面（天气轨迹）
+      <select id="sessionSelect"></select>
+    </label>
+    <label>操作
+      <select id="actionSelect">
+        <option value="move">转移尚未开放的花簇</option>
+        <option value="stay">留在原栖地</option>
+      </select>
+    </label>
+    <label>迁移数量 <input id="moveCount" type="number" min="0" step="1" value="20" style="width:70px"></label>
+    <button id="runSessionBtn">运行一局</button>
+    <button id="replayBtn" disabled>回拨天气重放（锁定已开放批次）</button>
+  </div>
+  <div id="sessionSummary" class="hint"></div>
+  <canvas id="clusterCanvas" width="1040" height="150"></canvas>
+  <div id="ledgerBox"></div>
+
+  <h3 style="margin-top:16px">逐日观察 <span class="hint">（逐日观察错开花期的一年）</span></h3>
+  <div class="controls">
+    <button id="dayFirstBtn">回到年初</button>
+    <button id="dayPrevBtn">前一日</button>
+    <button id="dayNextBtn">后一日</button>
+    <span id="dayLabel" class="hint"></span>
+  </div>
+  <canvas id="dailyCanvas" width="1040" height="120"></canvas>
+
+  <h3 style="margin-top:16px">制作源稿 · 替换一项输入并重新产生</h3>
+  <div class="controls">
+    <label>源件
+      <select id="pieceSelect"></select>
+    </label>
+    <label>事件
+      <select id="pieceEventSelect"></select>
+    </label>
+    <label>新起始日 <input id="pieceEventStart" type="number" min="1" max="365" style="width:80px"></label>
+    <button id="replacePieceBtn">替换并重新产生</button>
+    <button id="restorePieceBtn">回到初始样例</button>
+  </div>
+  <div id="provenanceBox" class="hint"></div>
+</section>
 <script src="src/engine.js"></script>
 <script src="src/levels.js"></script>
+<script src="src/relocation.js"></script>
+<script src="src/daily.js"></script>
+<script src="src/source-loader.js"></script>
+<script src="assets/phenology-packs/index.js"></script>
+<script src="src/challenge.js"></script>
 <script src="src/ui.js"></script>
 </body>
 </html>
