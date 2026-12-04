@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物候日历 · 生态关卡视图</title>
+<style>
+  :root { --ink:#23303d; --muted:#6b7a89; --line:#d8e0e8; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 18px 24px; font:14px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:#f6f8fa; }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; }
+  header label { color:var(--muted); }
+  select, button { font:inherit; padding:4px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  button:hover { background:#eef3f8; }
+  #advanceBtn { background:#1e6fd9; color:#fff; border-color:#1e6fd9; }
+  #advanceBtn:hover { background:#1a62c0; }
+  #yearLabel { font-weight:600; }
+  main { display:flex; gap:16px; margin-top:14px; align-items:flex-start; }
+  #view { flex:1 1 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; overflow-x:auto; }
+  canvas { display:block; }
+  #legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; color:var(--muted); font-size:12px; }
+  .chip { display:inline-block; width:14px; height:10px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+  aside { flex:0 0 330px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; min-height:300px; }
+  aside h3 { margin:0 0 8px; font-size:15px; }
+  aside table { border-collapse:collapse; width:100%; font-size:13px; }
+  aside td { padding:3px 6px; border-bottom:1px solid #eef2f6; vertical-align:top; }
+  aside td:first-child { color:var(--muted); white-space:nowrap; }
+  .diag { color:#c0392b; margin:6px 0; }
+  .ok { color:#1e9e57; }
+  #annual { margin-top:18px; }
+  #annual h2 { font-size:16px; }
+  .strip { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin-bottom:10px; cursor:pointer; }
+  .strip:hover { border-color:#1e6fd9; }
+  .strip .head { font-weight:600; }
+  .strip .basis { color:var(--muted); font-size:12px; margin:2px 0 6px; }
+  .hint { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>物候日历</h1>
+  <label>关卡
+    <select id="levelSelect"></select>
+  </label>
+  <label><input type="radio" name="mode" value="A" checked> 办法A · 达到积温登记候选花序</label>
+  <label><input type="radio" name="mode" value="B"> 办法B · 霜冻结算后确定有效花期</label>
+  <button id="advanceBtn">推进开花季</button>
+  <button id="resetBtn">重置</button>
+  <span id="yearLabel"></span>
+</header>
+<main>
+  <section id="view">
+    <canvas id="mainCanvas" width="1040" height="200"></canvas>
+    <div id="legend"></div>
+  </section>
+  <aside id="detail"></aside>
+</main>
+<section id="annual">
+  <h2>年度物候带 <span class="hint">（每推进一季追加一条；点击可回看当季起效的栖地条件）</span></h2>
+  <div id="strips"><p class="hint">尚无记录。点击「推进开花季」结算当前季并生成物候带。</p></div>
+</section>
+<script src="src/engine.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>

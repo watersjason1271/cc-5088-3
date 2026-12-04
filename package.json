@@ -1,0 +1,9 @@
+{
+  "name": "phenology-calendar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "物候日历：积温与休眠解除共同决定开花，晚霜使花序失效，授粉按窗口交集结算",
+  "scripts": {
+    "test": "node --test"
+  }
+}
